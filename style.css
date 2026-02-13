@@ -1,0 +1,131 @@
+/* BODY */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background: radial-gradient(circle, #ffb6c1, #ff1493);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  text-align: center;
+}
+
+/* CONTAINER */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  max-width: 400px;
+  padding: 20px;
+}
+
+/* HEADER */
+h1 {
+  font-size: 50px;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 6px black;
+}
+
+/* MESSAGE */
+.message {
+  font-size: 22px;
+  margin: 15px 0;
+  text-shadow: 2px 2px 6px black;
+}
+
+/* BUTTONS */
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 25px;
+  font-size: 20px;
+  border-radius: 30px;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+  background: white;
+  color: #ff1493;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #ff1493;
+  color: white;
+  transform: scale(1.1);
+}
+
+.btnIcon {
+  width: 25px;
+  height: 25px;
+  margin-right: 8px;
+}
+
+/* BACK BUTTON */
+.back {
+  margin-top: 20px;
+}
+
+/* PHOTO BOXES */
+.question-photo img,
+.photo-box img {
+  width: 200px;      /* uniform size for all images */
+  height: 200px;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto;
+  border-radius: 20px;
+  border: 4px solid white;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+  margin-bottom: 15px;
+}
+/* Floating Hearts Animation */
+.hearts {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* clicks pass through */
+  overflow: hidden;
+  z-index: 0;
+}
+
+.heart {
+  position: absolute;
+  font-size: 30px;
+  animation: float 5s linear infinite;
+  opacity: 0.8;
+}
+
+/* Randomize starting positions */
+.heart:nth-child(1) { left: 10%; animation-delay: 0s; }
+.heart:nth-child(2) { left: 30%; animation-delay: 1s; }
+.heart:nth-child(3) { left: 50%; animation-delay: 2s; }
+.heart:nth-child(4) { left: 70%; animation-delay: 3s; }
+.heart:nth-child(5) { left: 90%; animation-delay: 4s; }
+
+@keyframes float {
+  0% {
+    transform: translateY(100vh) scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100vh) scale(1.2);
+    opacity: 0;
+  }
+}
